@@ -25,9 +25,7 @@
         margin: 0;
         padding: 2rem;
         box-sizing: border-box;
-        transition:
-          background-color 0.3s ease,
-          color 0.3s ease;
+        transition: background-color 0.3s ease, color 0.3s ease;
       }
       .container {
         background: #fff;
@@ -37,9 +35,7 @@
         max-width: 600px;
         width: 100%;
         text-align: center;
-        transition:
-          background 0.3s ease,
-          box-shadow 0.3s ease;
+        transition: background 0.3s ease, box-shadow 0.3s ease;
       }
       h1 {
         color: #888;
@@ -134,19 +130,12 @@
     <div class="container">
       <h1>Word of the Day</h1>
       <h2 id="word">opine</h2>
-      <p id="usage">
-        The verb opine is used when someone speaks up and expresses an opinion.
-        You might opine that dogs are highly preferable to cats.
-      </p>
+      <p id="usage">The verb opine is used when someone speaks up and expresses an opinion. You might opine that dogs are highly preferable to cats.</p>
     </div>
-
+    
     <div class="theme-toggle-container">
-      <button id="day-btn" class="theme-btn active" onclick="setTheme('light')">
-        <img src="./images/sun.png" style="width: 25px" />
-      </button>
-      <button id="dark-btn" class="theme-btn" onclick="setTheme('dark')">
-        <img src="./images/moon.png" style="width: 25px" />
-      </button>
+      <button id="day-btn" class="theme-btn active" onclick="setTheme('light')">Day Mode</button>
+      <button id="dark-btn" class="theme-btn" onclick="setTheme('dark')">Dark Mode</button>
     </div>
 
     <script>
@@ -177,10 +166,8 @@
             throw new Error(`HTTP error! status: ${response.status}`);
           }
           const data = await response.json();
-          if (data.word)
-            document.getElementById('word').textContent = data.word;
-          if (data.usage)
-            document.getElementById('usage').textContent = data.usage;
+          if (data.word) document.getElementById('word').textContent = data.word;
+          if (data.usage) document.getElementById('usage').textContent = data.usage;
         } catch (error) {
           console.error('Error fetching word of the day:', error);
         }
