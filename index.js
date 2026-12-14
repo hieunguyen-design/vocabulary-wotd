@@ -62,6 +62,7 @@ async function scrapeWordOfTheDay() {
         margin: 0;
         padding: 2rem;
         box-sizing: border-box;
+        transition: background-color 0.3s ease, color 0.3s ease;
       }
       .container {
         background: #fff;
@@ -71,6 +72,7 @@ async function scrapeWordOfTheDay() {
         max-width: 600px;
         width: 100%;
         text-align: center;
+        transition: background 0.3s ease, box-shadow 0.3s ease;
       }
       h1 {
         color: #888;
@@ -91,6 +93,74 @@ async function scrapeWordOfTheDay() {
         font-size: 1.1rem;
         line-height: 1.7;
       }
+      .theme-toggle-container {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        display: flex;
+        gap: 0.5rem;
+        background: rgba(255, 255, 255, 0.8);
+        padding: 0.4rem;
+        border-radius: 30px;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        backdrop-filter: blur(8px);
+        z-index: 1000;
+        border: 1px solid rgba(0, 0, 0, 0.05);
+      }
+      .theme-btn {
+        background: transparent;
+        border: none;
+        color: #555;
+        padding: 0.5rem 1rem;
+        border-radius: 20px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: all 0.2s ease;
+      }
+      .theme-btn:hover {
+        background: rgba(0, 0, 0, 0.05);
+        color: #222;
+      }
+      .theme-btn.active {
+        background: #222;
+        color: #fff;
+      }
+      body.dark-mode {
+        background-color: #121212;
+        color: #e0e0e0;
+      }
+      body.dark-mode .container {
+        background: #1e1e1e;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+      }
+      body.dark-mode h1 {
+        color: #999;
+      }
+      body.dark-mode h2 {
+        color: #f9f9f9;
+      }
+      body.dark-mode p {
+        color: #ccc;
+      }
+      body.dark-mode .theme-toggle-container {
+        background: rgba(30, 30, 30, 0.8);
+        border-color: rgba(255, 255, 255, 0.1);
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+      }
+      body.dark-mode .theme-btn {
+        color: #aaa;
+      }
+      body.dark-mode .theme-btn:hover {
+        background: rgba(255, 255, 255, 0.1);
+        color: #fff;
+      }
+      body.dark-mode .theme-btn.active {
+        background: #f9f9f9;
+        color: #121212;
+      }
     </style>
   </head>
   <body>
@@ -99,7 +169,33 @@ async function scrapeWordOfTheDay() {
       <h2 id="word">${word}</h2>
       <p id="usage">${usage}</p>
     </div>
+    
+    <div class="theme-toggle-container">
+      <button id="day-btn" class="theme-btn active" onclick="setTheme('light')">Day Mode</button>
+      <button id="dark-btn" class="theme-btn" onclick="setTheme('dark')">Dark Mode</button>
+    </div>
+
     <script>
+      function setTheme(mode) {
+        const dayBtn = document.getElementById('day-btn');
+        const darkBtn = document.getElementById('dark-btn');
+        if (mode === 'dark') {
+          document.body.classList.add('dark-mode');
+          darkBtn.classList.add('active');
+          dayBtn.classList.remove('active');
+          localStorage.setItem('theme', 'dark');
+        } else {
+          document.body.classList.remove('dark-mode');
+          dayBtn.classList.add('active');
+          darkBtn.classList.remove('active');
+          localStorage.setItem('theme', 'light');
+        }
+      }
+
+      // Initialize theme on load
+      const savedTheme = localStorage.getItem('theme') || 'light';
+      setTheme(savedTheme);
+
       async function fetchWordOfTheDay() {
         try {
           const response = await fetch('wotd.json');
